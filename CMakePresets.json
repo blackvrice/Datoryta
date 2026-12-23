@@ -1,0 +1,103 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 28, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja Multi-Config",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "installDir": "${sourceDir}/out/install/${presetName}",
+      "cacheVariables": { "CMAKE_EXPORT_COMPILE_COMMANDS": "ON", "DATORYTA_WARNINGS_AS_ERRORS": "ON" }
+    },
+    {
+      "name": "windows-msvc",
+      "displayName": "Windows x64 / MSVC / static (Developer environment)",
+      "inherits": "base",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" },
+      "cacheVariables": { "CMAKE_C_COMPILER": "cl", "CMAKE_CXX_COMPILER": "cl" },
+      "architecture": { "value": "x64", "strategy": "external" }
+    },
+    {
+      "name": "windows-msvc-shared",
+      "displayName": "Windows x64 / MSVC / shared",
+      "inherits": "windows-msvc",
+      "cacheVariables": { "DATORYTA_BUILD_SHARED": "ON" }
+    },
+    {
+      "name": "windows-msvc-asan",
+      "displayName": "Windows x64 / MSVC / AddressSanitizer",
+      "inherits": "windows-msvc",
+      "cacheVariables": { "DATORYTA_ENABLE_SANITIZERS": "ON", "DATORYTA_BUILD_BENCHMARKS": "OFF" }
+    },
+    {
+      "name": "windows-msvc-minimal",
+      "displayName": "Windows x64 / MSVC / no compression, no archive, no CLI, no C API (optional-feature build check)",
+      "inherits": "windows-msvc",
+      "cacheVariables": {
+        "DATORYTA_ENABLE_COMPRESSION": "OFF", "DATORYTA_ENABLE_ARCHIVE": "OFF", "DATORYTA_BUILD_CLI": "OFF",
+        "DATORYTA_BUILD_C_API": "OFF", "DATORYTA_BUILD_BENCHMARKS": "OFF"
+      }
+    },
+    {
+      "name": "linux-gcc",
+      "displayName": "Linux / GCC 14+ (dependencies from sibling checkouts)",
+      "inherits": "base",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux" },
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc", "CMAKE_CXX_COMPILER": "g++",
+        "DATORYTA_DEPENDENCY_MODE": "SOURCE", "DATORYTA_ENABLE_ARCHIVE": "OFF"
+      }
+    },
+    {
+      "name": "linux-clang",
+      "displayName": "Linux / Clang 19+",
+      "inherits": "linux-gcc",
+      "cacheVariables": { "CMAKE_C_COMPILER": "clang", "CMAKE_CXX_COMPILER": "clang++" }
+    },
+    {
+      "name": "linux-clang-asan",
+      "displayName": "Linux / Clang / ASan + UBSan",
+      "inherits": "linux-clang",
+      "cacheVariables": { "DATORYTA_ENABLE_SANITIZERS": "ON", "DATORYTA_BUILD_BENCHMARKS": "OFF" }
+    },
+    {
+      "name": "linux-clang-tsan",
+      "displayName": "Linux / Clang / ThreadSanitizer",
+      "inherits": "linux-clang",
+      "cacheVariables": { "DATORYTA_ENABLE_TSAN": "ON", "DATORYTA_BUILD_BENCHMARKS": "OFF" }
+    },
+    {
+      "name": "macos-clang",
+      "displayName": "macOS / AppleClang (Unverified)",
+      "inherits": "base",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Darwin" },
+      "cacheVariables": { "DATORYTA_DEPENDENCY_MODE": "SOURCE", "DATORYTA_ENABLE_ARCHIVE": "OFF" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "windows-msvc-debug", "configurePreset": "windows-msvc", "configuration": "Debug" },
+    { "name": "windows-msvc-release", "configurePreset": "windows-msvc", "configuration": "Release" },
+    { "name": "windows-msvc-shared-debug", "configurePreset": "windows-msvc-shared", "configuration": "Debug" },
+    { "name": "windows-msvc-shared-release", "configurePreset": "windows-msvc-shared", "configuration": "Release" },
+    { "name": "windows-msvc-asan-debug", "configurePreset": "windows-msvc-asan", "configuration": "Debug" },
+    { "name": "windows-msvc-minimal-debug", "configurePreset": "windows-msvc-minimal", "configuration": "Debug" },
+    { "name": "linux-gcc-debug", "configurePreset": "linux-gcc", "configuration": "Debug" },
+    { "name": "linux-gcc-release", "configurePreset": "linux-gcc", "configuration": "Release" },
+    { "name": "linux-clang-debug", "configurePreset": "linux-clang", "configuration": "Debug" },
+    { "name": "linux-clang-asan-debug", "configurePreset": "linux-clang-asan", "configuration": "Debug" },
+    { "name": "linux-clang-tsan-debug", "configurePreset": "linux-clang-tsan", "configuration": "Debug" },
+    { "name": "macos-clang-debug", "configurePreset": "macos-clang", "configuration": "Debug" }
+  ],
+  "testPresets": [
+    { "name": "windows-msvc-debug", "configurePreset": "windows-msvc", "configuration": "Debug", "output": { "outputOnFailure": true } },
+    { "name": "windows-msvc-release", "configurePreset": "windows-msvc", "configuration": "Release", "output": { "outputOnFailure": true } },
+    { "name": "windows-msvc-shared-debug", "configurePreset": "windows-msvc-shared", "configuration": "Debug", "output": { "outputOnFailure": true } },
+    { "name": "windows-msvc-asan-debug", "configurePreset": "windows-msvc-asan", "configuration": "Debug", "output": { "outputOnFailure": true } },
+    { "name": "windows-msvc-minimal-debug", "configurePreset": "windows-msvc-minimal", "configuration": "Debug", "output": { "outputOnFailure": true } },
+    { "name": "linux-gcc-debug", "configurePreset": "linux-gcc", "configuration": "Debug", "output": { "outputOnFailure": true } },
+    { "name": "linux-clang-debug", "configurePreset": "linux-clang", "configuration": "Debug", "output": { "outputOnFailure": true } },
+    { "name": "linux-clang-asan-debug", "configurePreset": "linux-clang-asan", "configuration": "Debug", "output": { "outputOnFailure": true } },
+    { "name": "linux-clang-tsan-debug", "configurePreset": "linux-clang-tsan", "configuration": "Debug", "output": { "outputOnFailure": true } }
+  ]
+}

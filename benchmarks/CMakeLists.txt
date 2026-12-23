@@ -1,0 +1,5 @@
+add_executable(datoryta_bench bench.cpp)
+target_link_libraries(datoryta_bench PRIVATE Datoryta::Datoryta)
+if(WIN32)
+    target_link_libraries(datoryta_bench PRIVATE psapi)
+endif()

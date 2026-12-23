@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "comment": "Datoryta 0.1.0 dependency lock. Exact versions + SHA-256 of the binary packages. Change a version = edit this file (never 'latest'). See docs/Dependencies.md.",
+  "sdks": {
+    "Axiontela": {
+      "version": "0.3.0",
+      "configDir": "lib/cmake/Axiontela",
+      "components": ["Base", "Text", "Utility"],
+      "packages": {
+        "windows-x64-msvc": {
+          "url": "file:///E:/source/Axiontela/out/packages/Axiontela-0.3.0-windows-x64-msvc.zip",
+          "sha256": "fcfab6dbdd360a4f5b1f4435147557ebeac2e02264d3f5c1863afde10cc04761"
+        }
+      }
+    },
+    "Compressoryta": {
+      "version": "0.1.0",
+      "usedBy": "CRC-32C page / WAL checksums (always) and optional value compression (DATORYTA_ENABLE_COMPRESSION)",
+      "configDir": "share/cmake/Compressoryta",
+      "components": [],
+      "packages": {
+        "windows-x64-msvc": {
+          "url": "file:///E:/source/Compressoryta/out/packages/Compressoryta-0.1.0-windows-x64-msvc.zip",
+          "sha256": "482e0afd84f25f08be5283e9c980a3de5a9fea462dc889ac69b7edb53e0f6af4"
+        },
+        "linux-x64-gnu": {
+          "url": "file:///E:/source/Compressoryta/out/packages/Compressoryta-0.1.0-linux-x64-gnu.tar.gz",
+          "sha256": "96b67170733404bb4b1c6e779d1e9f6a6adb7421f3588917540b1e2d18cbac59"
+        }
+      }
+    },
+    "Serivexa": {
+      "version": "0.2.0",
+      "optional": true,
+      "usedBy": "datoryta CLI (--json output, export / import JSON Lines). Not linked into the library.",
+      "configDir": "lib/cmake/Serivexa",
+      "components": ["Json"],
+      "packages": {
+        "windows-x64-msvc": {
+          "url": "file:///E:/source/Serivexa/out/packages/Serivexa-0.2.0-windows-x64-msvc.zip",
+          "sha256": "adaa6a1d01a7891c105091900d27d72c20acfe7171c449a5700df87e9ac11ed6"
+        }
+      }
+    },
+    "Archivoryta": {
+      "version": "0.1.0",
+      "optional": true,
+      "usedBy": "DATORYTA_ENABLE_ARCHIVE: backup packages (consistent snapshot + manifest in .tar.zst)",
+      "configDir": "lib/cmake/Archivoryta",
+      "components": [],
+      "packages": {
+        "windows-x64-msvc": {
+          "url": "file:///E:/source/Archivoryta/out/packages/Archivoryta-0.1.0-windows-x64-msvc.zip",
+          "sha256": "47e3bf043530c017528476b2f5b7efb76ab05ca83872c6ee4021a2df28105796"
+        }
+      }
+    }
+  }
+}

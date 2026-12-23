@@ -1,0 +1,73 @@
+# Datoryta CI — GitHub Actions 에서 아직 실행된 적이 없다 (docs/PlatformSupport.md: Unverified).
+# 잠금 파일의 URL 은 개발 PC 의 file:// 경로라 러너에서 받을 수 없다. 그래서 같은 소유자의 SDK 저장소를 형제 폴더로
+# 체크아웃해 SOURCE 모드로 빌드한다. 릴리스 패키지 (PACKAGE 모드 전용) 는 URL 이 공개된 뒤에 작업을 추가한다.
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SDK_OWNER: ${{ github.repository_owner }}
+  DEPS: >-
+    -DDATORYTA_DEPENDENCY_MODE=SOURCE -DSERIVEXA_AXIONTELA_MODE=SOURCE -DARCHIVORYTA_DEPENDENCY_MODE=SOURCE
+
+jobs:
+  build:
+    name: ${{ matrix.preset }} / ${{ matrix.config }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-2022, preset: windows-msvc, config: debug }
+          - { os: windows-2022, preset: windows-msvc, config: release }
+          - { os: windows-2022, preset: windows-msvc-shared, config: debug }
+          - { os: windows-2022, preset: windows-msvc-minimal, config: debug }
+          - { os: windows-2022, preset: windows-msvc-asan, config: debug }
+          - { os: ubuntu-24.04, preset: linux-gcc, config: debug, cc: gcc-14, cxx: g++-14 }
+          - { os: ubuntu-24.04, preset: linux-clang, config: debug, cc: clang-20, cxx: clang++-20 }
+          - { os: ubuntu-24.04, preset: linux-clang-asan, config: debug, cc: clang-20, cxx: clang++-20 }
+          - { os: ubuntu-24.04, preset: linux-clang-tsan, config: debug, cc: clang-20, cxx: clang++-20 }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: Datoryta }
+      - uses: actions/checkout@v4
+        with: { repository: "${{ env.SDK_OWNER }}/Axiontela", path: Axiontela }
+      - uses: actions/checkout@v4
+        with: { repository: "${{ env.SDK_OWNER }}/Compressoryta", path: Compressoryta }
+      - uses: actions/checkout@v4
+        with: { repository: "${{ env.SDK_OWNER }}/Serivexa", path: Serivexa }
+      - uses: actions/checkout@v4
+        with: { repository: "${{ env.SDK_OWNER }}/Archivoryta", path: Archivoryta }
+      - if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+      - if: runner.os == 'Linux'
+        name: Install toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq g++-14 clang-20 libclang-rt-20-dev ninja-build
+      - if: runner.os == 'Windows'
+        name: Configure
+        working-directory: Datoryta
+        run: cmake --preset ${{ matrix.preset }} ${{ env.DEPS }}
+      - if: runner.os == 'Linux'
+        name: Configure
+        working-directory: Datoryta
+        run: >
+          cmake --preset ${{ matrix.preset }} ${{ env.DEPS }}
+          -DCMAKE_C_COMPILER=${{ matrix.cc }} -DCMAKE_CXX_COMPILER=${{ matrix.cxx }}
+      - name: Build
+        working-directory: Datoryta
+        run: cmake --build --preset ${{ matrix.preset }}-${{ matrix.config }}
+      - name: Test
+        working-directory: Datoryta
+        run: ctest --test-dir build/${{ matrix.preset }} -C ${{ matrix.config }} --output-on-failure

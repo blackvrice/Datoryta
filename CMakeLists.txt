@@ -8,7 +8,7 @@ project(Datoryta VERSION 0.2.0 DESCRIPTION "Cross-platform C++23 embedded data s
 #   Collection · Query (Cursor · Scan) · Compression (선택) · Backup · Integrity · C ABI (선택) · CLI (선택)
 #
 # 의존 SDK (datoryta.lock.json — 정확한 버전 + SHA-256, 바이너리 패키지 우선):
-#   Axiontela 0.3.0      Base (Error 연동) · Text (UTF-8) · Utility (UUID)
+#   Axiontela 0.3.1      Base (Error 연동) · Text (UTF-8) · Utility (UUID)
 #   Compressoryta 0.1.0  CRC-32C (페이지 · WAL 체크섬, 항상) · LZ4 / Zstandard 값 압축 (DATORYTA_ENABLE_COMPRESSION)
 #   Serivexa 0.2.0       (CLI 전용) --json 출력 · export / import (JSON Lines)
 #   Archivoryta 0.1.0    (선택, DATORYTA_ENABLE_ARCHIVE) 백업 패키지 (.tar.zst)

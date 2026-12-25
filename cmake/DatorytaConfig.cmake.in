@@ -20,7 +20,7 @@ set(Datoryta_COMPRESSORYTA_VERSION "@DATORYTA_CONFIG_COMPRESSORYTA_VERSION@")
 set(Datoryta_ARCHIVORYTA_VERSION "@DATORYTA_CONFIG_ARCHIVORYTA_VERSION@")
 
 if(NOT TARGET Axiontela::Base)
-    find_dependency(Axiontela ${Datoryta_AXIONTELA_VERSION} EXACT CONFIG COMPONENTS Base Text Utility)
+    find_dependency(Axiontela ${Datoryta_AXIONTELA_VERSION} CONFIG COMPONENTS Base Text Utility)
 endif()
 if(NOT TARGET Compressoryta::Compressoryta)
     find_dependency(Compressoryta ${Datoryta_COMPRESSORYTA_VERSION} EXACT CONFIG)

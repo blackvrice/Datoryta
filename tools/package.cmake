@@ -33,8 +33,8 @@ foreach(line IN LISTS info_lines)
         set(INFO_${CMAKE_MATCH_1} "${CMAKE_MATCH_2}")
     endif()
 endforeach()
-if(NOT INFO_DEPENDENCY_MODE STREQUAL "PACKAGE")
-    message(FATAL_ERROR "release packages must be built with DATORYTA_DEPENDENCY_MODE=PACKAGE (locked binaries), "
+if(NOT INFO_DEPENDENCY_MODE MATCHES "^(PACKAGE|SYSTEM)$")
+    message(FATAL_ERROR "release packages must be built with DATORYTA_DEPENDENCY_MODE=PACKAGE or SYSTEM, "
                         "got ${INFO_DEPENDENCY_MODE}")
 endif()
 if(NOT CONFIGS)

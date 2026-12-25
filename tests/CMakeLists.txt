@@ -18,6 +18,7 @@ set(_test_sources
     test_main.cpp
     integration/test_database.cpp
     integration/test_backup.cpp
+    integration/test_v0_2.cpp
     property/test_property.cpp
     fault/test_fault.cpp
     crash/test_crash.cpp

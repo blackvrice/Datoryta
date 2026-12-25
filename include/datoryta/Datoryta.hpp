@@ -14,5 +14,7 @@
 #include <datoryta/database/Transaction.hpp>
 #include <datoryta/database/Collection.hpp>
 #include <datoryta/database/Database.hpp>
+#include <datoryta/database/SecondaryIndex.hpp>
+#include <datoryta/database/SchemaValidator.hpp>
 #include <datoryta/maintenance/Integrity.hpp>
 #include <datoryta/maintenance/Backup.hpp>

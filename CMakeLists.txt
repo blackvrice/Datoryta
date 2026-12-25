@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.28)
-project(Datoryta VERSION 0.1.0 DESCRIPTION "Cross-platform C++23 embedded data storage SDK" LANGUAGES C CXX)
+project(Datoryta VERSION 0.2.0 DESCRIPTION "Cross-platform C++23 embedded data storage SDK" LANGUAGES C CXX)
 
 # Datoryta — 독립 C++23 범용 데이터 저장 SDK. docs/Architecture.md
 #
@@ -98,6 +98,8 @@ add_library(Datoryta
     src/engine/Recovery.cpp
     src/engine/Database.cpp
     src/engine/Transaction.cpp
+    src/engine/SecondaryIndex.cpp
+    src/engine/SchemaValidator.cpp
     src/engine/Collection.cpp
     src/engine/Cursor.cpp
     src/maintenance/Backup.cpp)

@@ -25,7 +25,7 @@ function(expect_contains text needle)
 endfunction()
 
 run(0 version)
-expect_contains("${LAST_OUT}" "datoryta 0.1.0")
+expect_contains("${LAST_OUT}" "datoryta 0.2.0")
 run(2)
 run(2 frobnicate)
 run(2 put "${DB}")
